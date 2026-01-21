@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comité de Infecciones - Hospital Nuestra Señora del Carmen de Tabio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .active-tab { border-bottom: 4px solid #10b981; color: #065f46; font-weight: bold; }
+        
+        .tiktok-card {
+            background: #000;
+            position: relative;
+            overflow: hidden;
+        }
+        .tiktok-glow {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, #ff0050, #00f2ea, #ff0050);
+            animation: rotate 4s linear infinite;
+            opacity: 0.3;
+        }
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .game-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50 border-b border-emerald-100">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-4 mb-4 md:mb-0">
+                <img src="image_e4b52a.png.jpeg" alt="Logo Hospital" class="h-16 w-auto object-contain" onerror="this.src='https://via.placeholder.com/60?text=HNSC'">
+                <div class="border-l-2 border-emerald-100 pl-4">
+                    <h1 class="text-xl font-bold text-emerald-900 leading-tight">Hospital Nuestra Señora del Carmen de Tabio</h1>
+                    <p class="text-xs text-emerald-600 font-semibold tracking-widesimage_f6557d.jpgt uppercase">Comité de Infecciones</p>
+                </div>
+            </div>
+            <nav class="flex space-x-1 md:space-x-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-hide">
+                <button onclick="showTab('lavado')" id="tab-lavado" class="nav-btn px-3 py-2 text-sm whitespace-nowrap active-tab">Lavado de Manos</button>
+                <button onclick="showTab('sonda')" id="tab-sonda" class="nav-btn px-3 py-2 text-sm whitespace-nowrap text-slate-500 hover:text-emerald-600">Sonda Vesical</button>
+                <button onclick="showTab('flebitis')" id="tab-flebitis" class="nav-btn px-3 py-2 text-sm whitespace-nowrap text-slate-500 hover:text-emerald-600">Flebitis</button>
+                <button onclick="showTab('manual')" id="tab-manual" class="nav-btn px-3 py-2 text-sm whitespace-nowrap text-slate-500 hover:text-emerald-600">Manual IAAS</button>
+                <button onclick="showTab('tiktok')" id="tab-tiktok" class="nav-btn px-3 py-2 text-sm whitespace-nowrap text-slate-500 hover:text-pink-600 flex items-center font-semibold"><span class="mr-1">🎵</span> TikTok</button>
+                <button onclick="showTab('descargas')" id="tab-descargas" class="nav-btn px-3 py-2 text-sm whitespace-nowrap text-slate-500 hover:text-emerald-600 flex items-center"><i data-lucide="download" class="w-4 h-4 mr-1"></i> Folletos</button>
+                <button onclick="showTab('juegos')" id="tab-juegos" class="nav-btn px-4 py-2 text-sm whitespace-nowrap bg-emerald-100 text-emerald-700 rounded-full font-bold hover:bg-emerald-200 transition">Juegos y Test</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        
+        <section id="content-lavado" class="tab-content active animate-in fade-in duration-500">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-100">
+                    <h2 class="text-2xl font-bold text-emerald-800 mb-6 flex items-center">
+                        <i data-lucide="waves" class="mr-3 text-emerald-500"></i> Los 5 Momentos Clave
+                    </h2>
+                    <div class="mb-6 rounded-xl overflow-hidden border shadow-sm">
+                        <img src="5-momentos.jpg" alt="5 Momentos Lavado" class="w-full h-auto object-cover">
+                    </div>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-blue-50 rounded-xl border border-blue-100">
+                            <h3 class="font-bold text-blue-900 text-sm mb-1">1. Antes del contacto con el paciente</h3>
+                            <p class="text-[11px] text-slate-600 leading-relaxed">Higiene con alcohol glicerinado antes de saludar, movilizar o valorar físicamente sin contacto con secreciones.</p>
+                        </div>
+                        <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100">
+                            <h3 class="font-bold text-emerald-900 text-sm mb-1">2. Antes de realizar una tarea limpia/aséptica</h3>
+                            <p class="text-[11px] text-slate-600 leading-relaxed">Higiene con agua, jabón y uso obligatorio de guantes. Antes de procedimientos invasivos o manipulación de piel no íntegra.</p>
+                        </div>
+                        <div class="p-4 bg-orange-50 rounded-xl border border-orange-200">
+                            <h3 class="font-bold text-orange-900 text-sm mb-1">3. Después del riesgo de exposición a líquidos</h3>
+                            <p class="text-[11px] text-slate-600 leading-relaxed">Obligatorio: Agua y jabón. Tras contacto con fluidos, drenajes o residuos hospitalarios.</p>
+                        </div>
+                        <div class="p-4 bg-blue-50 rounded-xl border border-blue-100 text-sm">
+                            <h3 class="font-bold text-blue-900 text-xs mb-1">4 y 5. Después del contacto con el paciente o su entorno</h3>
+                            <p class="text-[11px] text-slate-600">Uso de alcohol glicerinado al retirarse de la unidad del paciente o manipular objetos en su entorno.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="bg-emerald-800 text-white p-6 rounded-2xl shadow-lg">
+                        <h3 class="text-xl font-bold mb-4">Estrategia Multimodal OMS</h3>
+                        <p class="text-xs opacity-90 leading-relaxed mb-6">
+                            Metodología basada en educación y verificación para cambiar el comportamiento del personal de salud. Las manos son la vía principal de transmisión de gérmenes.
+                        </p>
+                        <div class="mb-4 rounded-lg overflow-hidden border border-white/20">
+                            <img src="frotar-manos-5.jfif" alt="Técnica Lavado" class="w-full h-auto">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-white/10 p-4 rounded-xl border border-white/20 text-xs">
+                                <p class="font-bold mb-1 uppercase text-emerald-200">Agua y Jabón (40-60s)</p>
+                                <p class="opacity-80">Al ingreso, momentos 2/3 y tras 5 higienizaciones con alcohol.</p>
+                            </div>
+                            <div class="bg-white/10 p-4 rounded-xl border border-white/20 text-xs">
+                                <p class="font-bold mb-1 uppercase text-emerald-200">Alcohol (20-30s)</p>
+                                <p class="opacity-80">Momentos 1, 4 y 5. Prohibido en momentos 2 y 3.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold mb-3 flex items-center text-slate-700 text-sm"><i data-lucide="shield-check" class="mr-2 text-emerald-600"></i> Normas Estrictas de Higiene</h3>
+                        <ul class="text-[11px] text-slate-600 space-y-2">
+                            <li>• <strong>Sin Joyería:</strong> Retirar relojes, pulseras y anillos (reservorios de gérmenes).</li>
+                            <li>• <strong>Uñas Clínicas:</strong> Cortas (inferior a 0.5 cm) y sin esmalte de ningún tipo.</li>
+                            <li>• La higiene de manos es la medida más importante para evitar las IAAS.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="content-sonda" class="tab-content animate-in fade-in duration-500">
+            <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 overflow-hidden">
+                <div class="bg-emerald-600 p-6 text-white"><h2 class="text-2xl font-bold flex items-center"><i data-lucide="activity" class="mr-3"></i> Prevención de Infección Urinaria (ITU)</h2></div>
+                <div class="p-6 md:p-8 space-y-8">
+                    <div>
+                        <h3 class="font-bold text-emerald-800 mb-4 text-lg">Indicaciones Clínicas</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-700">
+                            <div class="p-5 bg-emerald-50 rounded-xl border border-emerald-100">
+                                <p class="font-black uppercase mb-3 border-b border-emerald-200 pb-1">Perioperatorio</p>
+                                <ul class="space-y-2 list-disc pl-4">
+                                    <li>Cirugía urológica o sobre estructuras genitourinarias.</li>
+                                    <li>Cirugía prolongada (retirar en área de reanimación post-quirúrgica).</li>
+                                    <li>Necesidad de infusión de volumen o diuréticos en cirugía.</li>
+                                    <li>Control de diuresis intraoperatorio en pacientes inestables.</li>
+                                </ul>
+                            </div>
+                            <div class="p-5 bg-blue-50 rounded-xl border border-blue-100">
+                                <p class="font-black uppercase mb-3 border-b border-blue-200 pb-1">Áreas Médicas</p>
+                                <ul class="space-y-2 list-disc pl-4">
+                                    <li>Retención aguda de orina (obstructiva o no obstructiva).</li>
+                                    <li>Úlceras por presión o heridas que no se mantienen limpias por incontinencia.</li>
+                                    <li>Dificultad para mantener integridad de la piel sin otras alternativas.</li>
+                                    <li>Control horario de diuresis para adecuar el tratamiento médico.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-emerald-800 mb-4 text-lg border-b pb-2">Protocolo de Técnica e Inserción</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-[11px] text-slate-600">
+                            <div class="p-4 border rounded-xl bg-slate-50">
+                                <p class="font-bold text-emerald-600 mb-2 uppercase">Preparación</p>
+                                Higiene de manos previa. Higiene genitourinaria con guantes no estériles, agua y jabón. Desechar guantes y repetir higiene de manos.
+                            </div>
+                            <div class="p-4 border rounded-xl bg-slate-50">
+                                <p class="font-bold text-emerald-600 mb-2 uppercase">Inserción</p>
+                                Usar técnica aséptica y material estéril. Conectar la sonda a la bolsa antes de insertar. No forzar nunca la entrada del catéter.
+                            </div>
+                            <div class="p-4 border rounded-xl bg-slate-50">
+                                <p class="font-bold text-emerald-600 mb-2 uppercase">Fijación</p>
+                                Inflar globo con 10ml de agua bidestilada. Retirar suavemente hasta apoyo vesical. Asegurar el catéter para evitar tracción uretral.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-[11px] leading-relaxed">
+                        <div class="p-6 bg-slate-900 text-white rounded-2xl">
+                            <h3 class="font-bold text-emerald-300 mb-4 uppercase text-xs">Mantenimiento del Sondaje</h3>
+                            <ul class="space-y-3 opacity-90">
+                                <li>• Higiene de manos antes y después de manipular sonda o bolsa.</li>
+                                <li>• Guantes no estériles para contacto con sistema de drenaje.</li>
+                                <li>• Higiene habitual con agua y jabón.</li>
+                                <li>• Movilizar sonda en sentido rotatorio.</li>
+                                <li>• Mantener sistema cerrado obligatoriamente.</li>
+                                <li>• Revisión diaria de la necesidad del sondaje.</li>
+                            </ul>
+                        </div>
+                        <div class="p-6 bg-red-50 border border-red-100 rounded-2xl">
+                            <h3 class="font-bold text-red-800 mb-2 uppercase text-xs">Vigilancia y Complicaciones</h3>
+                            <p class="text-red-700 mb-4">La bacteriuria asociada a sonda es la fuente de la mayoría de episodios de bacteriemia nosocomial.</p>
+                            <p class="font-bold text-slate-700 mb-1">Documentación Obligatoria:</p>
+                            <ul class="space-y-1 text-slate-600">
+                                <li>• Orden médica e indicación.</li>
+                                <li>• Fecha, hora y profesional.</li>
+                                <li>• Complicaciones durante la estancia.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="content-flebitis" class="tab-content animate-in fade-in duration-500">
+            <div class="space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                        <h3 class="font-bold text-lg mb-6 text-emerald-800">Guía de Catéteres y Volumen de Flujo</h3>
+                        <div class="space-y-3 mb-6">
+                            <div class="p-3 bg-orange-500/10 border-r-4 border-orange-500 rounded flex justify-between items-center text-xs"><span class="font-bold">14G (Naranja)</span><span class="opacity-60 italic">16.2 l/h (Emergencias)</span></div>
+                            <div class="p-3 bg-gray-500/10 border-r-4 border-gray-400 rounded flex justify-between items-center text-xs"><span class="font-bold">16G (Gris)</span><span class="opacity-60 italic">14.1 l/h (Quirófano)</span></div>
+                            <div class="p-3 bg-green-500/10 border-r-4 border-green-500 rounded flex justify-between items-center text-xs"><span class="font-bold">18G (Verde)</span><span class="opacity-60 italic">6.1 l/h (Transfusión)</span></div>
+                            <div class="p-3 bg-pink-500/10 border-r-4 border-pink-400 rounded flex justify-between items-center text-xs"><span class="font-bold">20G (Rosa)</span><span class="opacity-60 italic">4.0 l/h (Sangre/Fluidos)</span></div>
+                            <div class="p-3 bg-blue-500/10 border-r-4 border-blue-400 rounded flex justify-between items-center text-xs"><span class="font-bold">22G (Azul)</span><span class="opacity-60 italic">2.5 l/h (Medicación)</span></div>
+                        </div>
+                        <p class="text-[10px] text-slate-500 leading-relaxed bg-slate-50 p-3 rounded-lg border">Factores del caudal: diámetro interno, longitud del catéter y densidad de la infusión.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                        <h3 class="font-bold text-lg mb-6 text-emerald-800">Criterios de Selección Vascular</h3>
+                        <div class="grid grid-cols-2 gap-4 text-[11px]">
+                            <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100">
+                                <p class="font-bold mb-3 uppercase text-emerald-700">Venas a Canalizar</p>
+                                <ul class="space-y-2 list-disc pl-4 text-slate-700">
+                                    <li>Distales primero.</li>
+                                    <li>Lado no dominante.</li>
+                                    <li>Fáciles de palpar.</li>
+                                    <li>Venas de mayor diámetro.</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 bg-rose-50 rounded-xl border border-rose-100">
+                                <p class="font-bold mb-3 uppercase text-rose-700">Venas a Evitar</p>
+                                <ul class="space-y-2 list-disc pl-4 text-slate-700">
+                                    <li>Zonas de flexión.</li>
+                                    <li>Venas próximas a arterias.</li>
+                                    <li>Zonas infectadas o heridas.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-800 mb-6 flex items-center"><i data-lucide="clipboard-list" class="mr-3 text-emerald-600"></i> Clasificación Visual de la Flebitis</h2>
+                    <img src="image_f6557d.jpg.jpeg" alt="Escala Flebitis" class="w-full h-auto rounded-xl border mb-6 shadow-inner">
+                    <p class="text-xs text-amber-800 font-medium bg-amber-50 p-4 rounded-xl border border-amber-200">
+                        <i data-lucide="alert-triangle" class="inline w-4 h-4 mr-2"></i> <strong>Nota Crítica:</strong> Si no se siente pulso o el miembro está frío, retire el compresor inmediatamente.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="content-manual" class="tab-content animate-in fade-in duration-500">
+            <div class="space-y-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-4">Manual de IAAS y Bioseguridad</h2>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-8">
+                        Las Infecciones Asociadas a la Atención en Salud (IAAS) afectan directamente la seguridad del paciente. Este manual compendia las estrategias de prevención institucional.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center border-t pt-8 mb-8">
+                        <img src="cycle_lavados.png" alt="Cadena de Transmisión" class="w-full h-auto rounded-xl">
+                        <div class="space-y-2 text-xs text-slate-700">
+                            <p class="font-bold text-emerald-800 text-sm mb-2">Eslabones de la Cadena:</p>
+                            <p><strong>1. Microorganismo:</strong> Agente causal.</p>
+                            <p><strong>2. Reservorio:</strong> Humanos, ambiente.</p>
+                            <p><strong>3. Puerta de Salida:</strong> Vía de egreso.</p>
+                            <p><strong>4. Mecanismo de Transmisión:</strong> Directo/Indirecto.</p>
+                            <p><strong>5. Puerta de Entrada:</strong> Acceso al huésped.</p>
+                            <p><strong>6. Huésped Susceptible:</strong> Persona en riesgo.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-emerald-900 text-white p-6 rounded-2xl mb-8">
+                        <h3 class="font-bold mb-4 uppercase text-xs tracking-widest text-emerald-200">Precauciones Estándar</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px] opacity-90">
+                            <p>• Higiene de manos (5 momentos).</p>
+                            <p>• Uso de guantes y EPP.</p>
+                            <p>• Prevención de accidentes cortopunzantes.</p>
+                            <p>• Etiqueta de tos y limpieza ambiental.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="font-bold text-lg mb-6">Medidas de Aislamiento</h3>
+                    <img src="map_lavado.png" alt="Aislamiento" class="w-full h-auto rounded-xl border mb-8">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-[11px] leading-relaxed">
+                        <div class="p-5 bg-orange-50 border-l-4 border-orange-500 rounded-r-xl">
+                            <p class="font-bold text-orange-900 mb-2 uppercase">Contacto</p>
+                            Requiere: <strong>Guantes y Bata de uso único</strong>.
+                        </div>
+                        <div class="p-5 bg-blue-50 border-l-4 border-blue-500 rounded-r-xl">
+                            <p class="font-bold text-blue-900 mb-2 uppercase">Gotas</p>
+                            Requiere: <strong>Mascarilla quirúrgica y gafas</strong>.
+                        </div>
+                        <div class="p-5 bg-slate-100 border-l-4 border-slate-500 rounded-r-xl">
+                            <p class="font-bold text-slate-900 mb-2 uppercase">Vía Aérea</p>
+                            Requiere: <strong>Respirador N95/FFP2</strong>.
+                        </div>
+                    </div>
+
+                    <div class="mt-10">
+                        <h2 class="text-xl font-bold text-slate-800 mb-4">Esquema de Vacunación TS</h2>
+                        <div class="overflow-x-auto text-[11px]">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-slate-50 border-b font-bold text-slate-700">
+                                    <tr><th class="p-3">Vacuna</th><th class="p-3">Dosis</th></tr>
+                                </thead>
+                                <tbody class="divide-y text-slate-600">
+                                    <tr><td class="p-3 font-bold">Hepatitis B</td><td class="p-3">3 dosis (0, 1, 6 meses).</td></tr>
+                                    <tr><td class="p-3 font-bold">Influenza</td><td class="p-3">1 dosis anual.</td></tr>
+                                    <tr><td class="p-3 font-bold">Triple Viral</td><td class="p-3">2 dosis.</td></tr>
+                                    <tr><td class="p-3 font-bold">Tétanos (Td)</td><td class="p-3">Refuerzo cada 10 años.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="content-tiktok" class="tab-content animate-in zoom-in duration-500">
+            <div class="max-w-4xl mx-auto">
+                <div class="tiktok-card rounded-3xl p-1 md:p-2 shadow-2xl relative">
+                    <div class="tiktok-glow"></div>
+                    <div class="relative z-10 bg-black rounded-2xl overflow-hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-2">
+                            <div class="aspect-[9/16] bg-slate-900 relative group flex items-center justify-center">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10"></div>
+                                <div class="text-center z-20 p-6">
+                                    <div class="w-20 h-20 mx-auto bg-white rounded-full flex items-center justify-center mb-4 shadow-[0_0_20px_rgba(0,242,234,0.5)]">
+                                        <i data-lucide="video" class="text-black w-10 h-10"></i>
+                                    </div>
+                                    <h3 class="text-white font-bold text-xl mb-2">¡Síguenos en TikTok!</h3>
+                                    <p class="text-slate-300 text-sm italic">Educación digital y tips de salud</p>
+                                </div>
+                            </div>
+                            <div class="p-8 md:p-12 flex flex-col justify-center bg-slate-950 text-white">
+                                <div class="flex items-center space-x-3 mb-6"><img src="image_e4b52a.png" class="w-10 h-10 object-contain brightness-0 invert"><p class="font-bold">@comit.de.infeccio</p></div>
+                                <h2 class="text-3xl font-extrabold mb-6 leading-tight">Comité de <span class="text-cyan-400">Infecciones</span></h2>
+                                <p class="text-slate-400 text-sm mb-8 leading-relaxed italic">Contenido creativo diseñado para fortalecer la cultura de la prevención.</p>
+                                <a href="https://www.tiktok.com/@comit.de.infeccio?_r=1&_t=ZS-93FEqtanmEP" target="_blank" class="inline-flex items-center justify-center px-8 py-4 bg-white text-black font-black rounded-full hover:scale-105 transition shadow-xl">IR AL PERFIL</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="content-descargas" class="tab-content animate-in slide-in-from-bottom duration-500">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-emerald-900 mb-2">Folletos de Consulta Técnica</h2>
+                <p class="text-slate-600">Material oficial del Comité de Infecciones para su descarga.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 flex flex-col md:flex-row items-center gap-6">
+                    <div class="w-16 h-16 bg-red-100 text-red-600 rounded-2xl flex items-center justify-center shrink-0">
+                        <i data-lucide="book-open" class="w-10 h-10"></i>
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="font-bold text-slate-800 text-lg mb-1">Manual Prevención Infecciones</h3>
+                        <p class="text-[11px] text-slate-500 leading-relaxed mb-4 italic">Guía sobre la cadena epidemiológica y protocolos específicos de aislamiento.</p>
+                        <a href="Infografía Prevención de infecciones.pdf" download class="inline-flex items-center px-4 py-2 bg-slate-800 text-white rounded-lg text-xs font-bold hover:bg-slate-700 transition">
+                            <i data-lucide="download" class="w-3 h-3 mr-2"></i> Descargar PDF
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 flex flex-col md:flex-row items-center gap-6">
+                    <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center shrink-0">
+                        <i data-lucide="hand" class="w-10 h-10"></i>
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="font-bold text-slate-800 text-lg mb-1">Estrategia Higiene de Manos</h3>
+                        <p class="text-[11px] text-slate-500 leading-relaxed mb-4 italic">Material basado en la Estrategia Multimodal de la OMS y los 5 momentos clave.</p>
+                        <a href="Folleto de Servicio de Marketing Agencia Creativa Ilustrado Doodle Azul y Blanco (4).pdf" download class="inline-flex items-center px-4 py-2 bg-slate-800 text-white rounded-lg text-xs font-bold hover:bg-slate-700 transition">
+                            <i data-lucide="download" class="w-3 h-3 mr-2"></i> Descargar PDF
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 flex flex-col md:flex-row items-center gap-6">
+                    <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center shrink-0">
+                        <i data-lucide="activity" class="w-10 h-10"></i>
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="font-bold text-slate-800 text-lg mb-1">Guía Sonda Vesical (ITU)</h3>
+                        <p class="text-[11px] text-slate-500 leading-relaxed mb-4 italic">Protocolo técnico para la prevención de infecciones urinarias asociadas a sonda.</p>
+                        <a href="Folleto centro médico amigable verde (1).pdf" download class="inline-flex items-center px-4 py-2 bg-slate-800 text-white rounded-lg text-xs font-bold hover:bg-slate-700 transition">
+                            <i data-lucide="download" class="w-3 h-3 mr-2"></i> Descargar PDF
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 flex flex-col md:flex-row items-center gap-6">
+                    <div class="w-16 h-16 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center shrink-0">
+                        <i data-lucide="thermometer" class="w-10 h-10"></i>
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="font-bold text-slate-800 text-lg mb-1">Prevención de la Flebitis</h3>
+                        <p class="text-[11px] text-slate-500 leading-relaxed mb-4 italic">Herramienta de apoyo para la selección del acceso vascular periférico.</p>
+                        <a href="RECOMENDACIONES SOBRE LA PREVENCIÓN DE LA FLEBITIS.pdf" download class="inline-flex items-center px-4 py-2 bg-slate-800 text-white rounded-lg text-xs font-bold hover:bg-slate-700 transition">
+                            <i data-lucide="download" class="w-3 h-3 mr-2"></i> Descargar PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="content-juegos" class="tab-content animate-in zoom-in duration-500">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-emerald-900 mb-2">Centro de Entrenamiento Lúdico</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">Pon a prueba tus conocimientos sobre bioseguridad con estos retos interactivos.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <a href="https://www.educaplay.com/learning-resources/26708867-momentos_de_lavado_de_manos.html" target="_blank" class="game-card bg-white p-6 rounded-3xl border border-emerald-100 flex flex-col items-center text-center group">
+                    <div class="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <i data-lucide="hand" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2">Momentos del Lavado</h3>
+                    <p class="text-xs text-slate-500 mb-4 italic">Relaciona los 5 momentos clave según la OMS.</p>
+                    <span class="mt-auto py-2 px-4 bg-slate-100 text-slate-700 rounded-full text-[10px] font-bold uppercase tracking-wider group-hover:bg-emerald-100 group-hover:text-emerald-700 transition-colors">Jugar en Educaplay</span>
+                </a>
+
+                <a href="https://www.educaplay.com/learning-resources/26707855-vocabulario_del_lavado_de_manos.html" target="_blank" class="game-card bg-white p-6 rounded-3xl border border-blue-100 flex flex-col items-center text-center group">
+                    <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i data-lucide="book" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2">Vocabulario de Lavado</h3>
+                    <p class="text-xs text-slate-500 mb-4 italic">Crucigrama sobre la terminología de higiene de manos.</p>
+                    <span class="mt-auto py-2 px-4 bg-slate-100 text-slate-700 rounded-full text-[10px] font-bold uppercase tracking-wider group-hover:bg-blue-100 group-hover:text-blue-700 transition-colors">Jugar en Educaplay</span>
+                </a>
+
+                <a href="https://wordwall.net/es/resource/102301213" target="_blank" class="game-card bg-white p-6 rounded-3xl border border-orange-100 flex flex-col items-center text-center group">
+                    <div class="w-16 h-16 bg-orange-50 text-orange-600 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-orange-600 group-hover:text-white transition-colors">
+                        <i data-lucide="brain" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2">Reto de Memoria</h3>
+                    <p class="text-xs text-slate-500 mb-4 italic">Encuentra las parejas de bioseguridad institucional.</p>
+                    <span class="mt-auto py-2 px-4 bg-slate-100 text-slate-700 rounded-full text-[10px] font-bold uppercase tracking-wider group-hover:bg-orange-100 group-hover:text-orange-700 transition-colors">Jugar en Wordwall</span>
+                </a>
+
+                <a href="https://wordwall.net/es/resource/102300407" target="_blank" class="game-card bg-white p-6 rounded-3xl border border-purple-100 flex flex-col items-center text-center group">
+                    <div class="w-16 h-16 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                        <i data-lucide="help-circle" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2">Quiz IAAS</h3>
+                    <p class="text-xs text-slate-500 mb-4 italic">Cuestionario rápido sobre infecciones asociadas.</p>
+                    <span class="mt-auto py-2 px-4 bg-slate-100 text-slate-700 rounded-full text-[10px] font-bold uppercase tracking-wider group-hover:bg-purple-100 group-hover:text-purple-700 transition-colors">Jugar en Wordwall</span>
+                </a>
+
+                <a href="https://wordwall.net/es/resource/102299954" target="_blank" class="game-card bg-white p-6 rounded-3xl border border-rose-100 flex flex-col items-center text-center group">
+                    <div class="w-16 h-16 bg-rose-50 text-rose-600 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-rose-600 group-hover:text-white transition-colors">
+                        <i data-lucide="shield-check" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2">Tipos de Aislamiento</h3>
+                    <p class="text-xs text-slate-500 mb-4 italic">Clasifica las medidas según el riesgo de transmisión.</p>
+                    <span class="mt-auto py-2 px-4 bg-slate-100 text-slate-700 rounded-full text-[10px] font-bold uppercase tracking-wider group-hover:bg-rose-100 group-hover:text-rose-700 transition-colors">Jugar en Wordwall</span>
+                </a>
+
+                <div class="game-card bg-emerald-900 p-6 rounded-3xl flex flex-col items-center text-center shadow-xl">
+                    <div class="w-16 h-16 bg-white/10 text-emerald-400 rounded-2xl flex items-center justify-center mb-4">
+                        <i data-lucide="award" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-bold text-white mb-2">Evaluación Final HNSC</h3>
+                    <p class="text-xs text-emerald-200/70 mb-6 italic">Examen integral del Hospital de Tabio.</p>
+                    <a href="https://es.educaplay.com/recursos-educativos/27429551-hospital_nuestra_senora_del_carmen_de_tabio.html" target="_blank" class="w-full bg-white text-emerald-900 py-3 rounded-xl font-black text-xs hover:bg-emerald-50 transition-all shadow-lg transform active:scale-95">REALIZAR TEST FINAL</a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 mt-20 border-t-4 border-emerald-500">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+            <div>
+                <p class="text-sm font-bold text-white mb-1 uppercase tracking-wider">Hospital Nuestra Señora del Carmen de Tabio</p>
+                <p class="text-xs font-semibold text-emerald-500 uppercase tracking-widest">Comité de Infecciones</p>
+            </div>
+            <div class="mt-6 md:mt-0 flex items-center space-x-6">
+                <a href="https://www.tiktok.com/@comit.de.infeccio?_r=1&_t=ZS-93FEqtanmEP" target="_blank" class="text-white hover:text-pink-400 transition transform hover:scale-110"><i data-lucide="video" class="w-6 h-6"></i></a>
+                <p class="text-[10px] opacity-40 italic">© 2026 - Gestión del Riesgo Infeccioso HNSC</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active-tab');
+                btn.classList.add('text-slate-500');
+            });
+            document.getElementById('content-' + tabId).classList.add('active');
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.classList.add('active-tab');
+            activeBtn.classList.remove('text-slate-500');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
