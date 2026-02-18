@@ -54,15 +54,20 @@
                     <p class="text-xs text-emerald-600 font-semibold tracking-widesimage_f6557d.jpgt uppercase">Comité de Infecciones</p>
                 </div>
             </div>
-            <nav class="flex space-x-1 md:space-x-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-hide">
-                <button onclick="showTab('lavado')" id="tab-lavado" class="nav-btn px-3 py-2 text-sm whitespace-nowrap active-tab">Lavado de Manos</button>
-                <button onclick="showTab('sonda')" id="tab-sonda" class="nav-btn px-3 py-2 text-sm whitespace-nowrap text-slate-500 hover:text-emerald-600">Sonda Vesical</button>
-                <button onclick="showTab('flebitis')" id="tab-flebitis" class="nav-btn px-3 py-2 text-sm whitespace-nowrap text-slate-500 hover:text-emerald-600">Flebitis</button>
-                <button onclick="showTab('manual')" id="tab-manual" class="nav-btn px-3 py-2 text-sm whitespace-nowrap text-slate-500 hover:text-emerald-600">Manual IAAS</button>
-                <button onclick="showTab('tiktok')" id="tab-tiktok" class="nav-btn px-3 py-2 text-sm whitespace-nowrap text-slate-500 hover:text-pink-600 flex items-center font-semibold"><span class="mr-1">🎵</span> TikTok</button>
-                <button onclick="showTab('descargas')" id="tab-descargas" class="nav-btn px-3 py-2 text-sm whitespace-nowrap text-slate-500 hover:text-emerald-600 flex items-center"><i data-lucide="download" class="w-4 h-4 mr-1"></i> Folletos</button>
-                <button onclick="showTab('juegos')" id="tab-juegos" class="nav-btn px-4 py-2 text-sm whitespace-nowrap bg-emerald-100 text-emerald-700 rounded-full font-bold hover:bg-emerald-200 transition">Juegos y Test</button>
-            </nav>
+            <div class="flex items-center w-full md:w-auto">
+                <nav id="nav-scroll" class="flex space-x-1 md:space-x-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-hide scroll-smooth">
+                    <button onclick="showTab('lavado')" id="tab-lavado" class="nav-btn px-3 py-2 text-sm whitespace-nowrap active-tab">Lavado de Manos</button>
+                    <button onclick="showTab('sonda')" id="tab-sonda" class="nav-btn px-3 py-2 text-sm whitespace-nowrap text-slate-500 hover:text-emerald-600">Sonda Vesical</button>
+                    <button onclick="showTab('flebitis')" id="tab-flebitis" class="nav-btn px-3 py-2 text-sm whitespace-nowrap text-slate-500 hover:text-emerald-600">Flebitis</button>
+                    <button onclick="showTab('manual')" id="tab-manual" class="nav-btn px-3 py-2 text-sm whitespace-nowrap text-slate-500 hover:text-emerald-600">Manual IAAS</button>
+                    <button onclick="showTab('tiktok')" id="tab-tiktok" class="nav-btn px-3 py-2 text-sm whitespace-nowrap text-slate-500 hover:text-pink-600 flex items-center font-semibold"><span class="mr-1">🎵</span> TikTok</button>
+                    <button onclick="showTab('descargas')" id="tab-descargas" class="nav-btn px-3 py-2 text-sm whitespace-nowrap text-slate-500 hover:text-emerald-600 flex items-center"><i data-lucide="download" class="w-4 h-4 mr-1"></i> Folletos</button>
+                    <button onclick="showTab('juegos')" id="tab-juegos" class="nav-btn px-4 py-2 text-sm whitespace-nowrap bg-emerald-100 text-emerald-700 rounded-full font-bold hover:bg-emerald-200 transition">Juegos y Test</button>
+                </nav>
+                <button onclick="document.getElementById('nav-scroll').scrollBy({left: 150, behavior: 'smooth'})" class="ml-2 flex-shrink-0 p-2 rounded-full bg-emerald-100 text-emerald-700 hover:bg-emerald-200 transition" aria-label="Scroll navigation right">
+                    <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                </button>
+            </div>
         </div>
     </header>
 
